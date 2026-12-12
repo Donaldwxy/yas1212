@@ -173,7 +173,8 @@ fn run(args: &Args) -> Result<()> {
     let mut top_row = 0usize; // 屏幕第 0 行对应的全局行号（0 基）
     let mut done = 0usize;
 
-    for (gr, gc) in targets {
+    let total = targets.len();
+    for &(gr, gc) in &targets {
         if utils::is_rmb_down() {
             println!("检测到右键，中断。");
             break;
@@ -223,7 +224,7 @@ fn run(args: &Args) -> Result<()> {
         utils::sleep(args.click_interval);
 
         done += 1;
-        println!("已标记 {}/{}：全局行 {} 列 {}", done, targets.len(), gr + 1, gc + 1);
+        println!("已标记 {}/{}：全局行 {} 列 {}", done, total, gr + 1, gc + 1);
     }
 
     println!("完成，共标记 {} 个。", done);
