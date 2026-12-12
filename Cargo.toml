@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "yas",
+    "yas-genshin",
+    "yas-starrail",
+    "yas-derive",
+    "yas-application",
+    "yas-wutheringwaves"
+, "yas-derive-wuthering-waves"]
+
+# ort-sys 2.0.0-rc.10 的 build.rs 在 GitHub 新 runner 上遇到悬空符号链接会 panic，
+# 这里用本地 vendor 版修复 copy_libraries 的容错处理，版本与 crates.io 保持一致。
+[patch.crates-io]
+ort-sys = { path = "vendor/ort-sys" }
+
+[profile.release]
+lto = true
+panic = "abort"
+strip = true

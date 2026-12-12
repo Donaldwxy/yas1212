@@ -1,0 +1,1210 @@
+{
+  "磐陀裂生之花": {
+    "set": "ArchaicPetra",
+    "slot": "Flower"
+  },
+  "嵯峨群峰之翼": {
+    "set": "ArchaicPetra",
+    "slot": "Feather"
+  },
+  "星罗圭壁之晷": {
+    "set": "ArchaicPetra",
+    "slot": "Sand"
+  },
+  "星罗圭璧之晷": {
+    "set": "ArchaicPetra",
+    "slot": "Sand"
+  },
+  "巉岩琢塑之樽": {
+    "set": "ArchaicPetra",
+    "slot": "Goblet"
+  },
+  "不动玄石之相": {
+    "set": "ArchaicPetra",
+    "slot": "Head"
+  },
+  "历经风雪的思念": {
+    "set": "BlizzardStrayer",
+    "slot": "Flower"
+  },
+  "摧冰而行的执望": {
+    "set": "BlizzardStrayer",
+    "slot": "Feather"
+  },
+  "冰雪故园的终期": {
+    "set": "BlizzardStrayer",
+    "slot": "Sand"
+  },
+  "遍结寒霜的傲骨": {
+    "set": "BlizzardStrayer",
+    "slot": "Goblet"
+  },
+  "破冰踏雪的回音": {
+    "set": "BlizzardStrayer",
+    "slot": "Head"
+  },
+  "染血的铁之心": {
+    "set": "BloodstainedChivalry",
+    "slot": "Flower"
+  },
+  "染血的黑之羽": {
+    "set": "BloodstainedChivalry",
+    "slot": "Feather"
+  },
+  "骑士染血之时": {
+    "set": "BloodstainedChivalry",
+    "slot": "Sand"
+  },
+  "染血骑士之杯": {
+    "set": "BloodstainedChivalry",
+    "slot": "Goblet"
+  },
+  "染血的铁假面": {
+    "set": "BloodstainedChivalry",
+    "slot": "Head"
+  },
+  "魔女的炎之花": {
+    "set": "CrimsonWitch",
+    "slot": "Flower"
+  },
+  "魔女常燃之羽": {
+    "set": "CrimsonWitch",
+    "slot": "Feather"
+  },
+  "魔女破灭之时": {
+    "set": "CrimsonWitch",
+    "slot": "Sand"
+  },
+  "魔女的心之火": {
+    "set": "CrimsonWitch",
+    "slot": "Goblet"
+  },
+  "焦灼的魔女帽": {
+    "set": "CrimsonWitch",
+    "slot": "Head"
+  },
+  "角斗士的留恋": {
+    "set": "GladiatorFinale",
+    "slot": "Flower"
+  },
+  "角斗士的归宿": {
+    "set": "GladiatorFinale",
+    "slot": "Feather"
+  },
+  "角斗士的希冀": {
+    "set": "GladiatorFinale",
+    "slot": "Sand"
+  },
+  "角斗士的酣醉": {
+    "set": "GladiatorFinale",
+    "slot": "Goblet"
+  },
+  "角斗士的凯旋": {
+    "set": "GladiatorFinale",
+    "slot": "Head"
+  },
+  "饰金胸花": {
+    "set": "HeartOfDepth",
+    "slot": "Flower"
+  },
+  "追忆之风": {
+    "set": "HeartOfDepth",
+    "slot": "Feather"
+  },
+  "坚铜罗盘": {
+    "set": "HeartOfDepth",
+    "slot": "Sand"
+  },
+  "沉波之盏": {
+    "set": "HeartOfDepth",
+    "slot": "Goblet"
+  },
+  "酒渍船帽": {
+    "set": "HeartOfDepth",
+    "slot": "Head"
+  },
+  "渡火者的决绝": {
+    "set": "LavaWalker",
+    "slot": "Flower"
+  },
+  "渡火者的解脱": {
+    "set": "LavaWalker",
+    "slot": "Feather"
+  },
+  "渡火者的煎熬": {
+    "set": "LavaWalker",
+    "slot": "Sand"
+  },
+  "渡火者的醒悟": {
+    "set": "LavaWalker",
+    "slot": "Goblet"
+  },
+  "渡火者的智慧": {
+    "set": "LavaWalker",
+    "slot": "Head"
+  },
+  "远方的少女之心": {
+    "set": "MaidenBeloved",
+    "slot": "Flower"
+  },
+  "少女飘摇的思念": {
+    "set": "MaidenBeloved",
+    "slot": "Feather"
+  },
+  "少女飄搖的思念": {
+    "set": "MaidenBeloved",
+    "slot": "Feather"
+  },
+  "少女飘搖的思念": {
+    "set": "MaidenBeloved",
+    "slot": "Feather"
+  },
+  "少女苦短的良辰": {
+    "set": "MaidenBeloved",
+    "slot": "Sand"
+  },
+  "少女片刻的闲暇": {
+    "set": "MaidenBeloved",
+    "slot": "Goblet"
+  },
+  "少女易逝的芳颜": {
+    "set": "MaidenBeloved",
+    "slot": "Head"
+  },
+  "宗室之花": {
+    "set": "NoblesseOblige",
+    "slot": "Flower"
+  },
+  "宗室之翎": {
+    "set": "NoblesseOblige",
+    "slot": "Feather"
+  },
+  "宗室时计": {
+    "set": "NoblesseOblige",
+    "slot": "Sand"
+  },
+  "宗室银瓮": {
+    "set": "NoblesseOblige",
+    "slot": "Goblet"
+  },
+  "宗室面具": {
+    "set": "NoblesseOblige",
+    "slot": "Head"
+  },
+  "夏祭之花": {
+    "set": "RetracingBolide",
+    "slot": "Flower"
+  },
+  "夏祭终末": {
+    "set": "RetracingBolide",
+    "slot": "Feather"
+  },
+  "夏祭之刻": {
+    "set": "RetracingBolide",
+    "slot": "Sand"
+  },
+  "夏祭水玉": {
+    "set": "RetracingBolide",
+    "slot": "Goblet"
+  },
+  "夏祭之面": {
+    "set": "RetracingBolide",
+    "slot": "Head"
+  },
+  "平雷之心": {
+    "set": "ThunderSmoother",
+    "slot": "Flower"
+  },
+  "平雷之羽": {
+    "set": "ThunderSmoother",
+    "slot": "Feather"
+  },
+  "平雷之刻": {
+    "set": "ThunderSmoother",
+    "slot": "Sand"
+  },
+  "平雷之器": {
+    "set": "ThunderSmoother",
+    "slot": "Goblet"
+  },
+  "平雷之冠": {
+    "set": "ThunderSmoother",
+    "slot": "Head"
+  },
+  "雷鸟的怜悯": {
+    "set": "ThunderingFury",
+    "slot": "Flower"
+  },
+  "雷灾的孑遗": {
+    "set": "ThunderingFury",
+    "slot": "Feather"
+  },
+  "雷灾的子遗": {
+    "set": "ThunderingFury",
+    "slot": "Feather"
+  },
+  "雷霆的时计": {
+    "set": "ThunderingFury",
+    "slot": "Sand"
+  },
+  "降雷的凶兆": {
+    "set": "ThunderingFury",
+    "slot": "Goblet"
+  },
+  "唤雷的头冠": {
+    "set": "ThunderingFury",
+    "slot": "Head"
+  },
+  "喚雷的头冠": {
+    "set": "ThunderingFury",
+    "slot": "Head"
+  },
+  "野花记忆的绿野": {
+    "set": "ViridescentVenerer",
+    "slot": "Flower"
+  },
+  "猎人青翠的箭羽": {
+    "set": "ViridescentVenerer",
+    "slot": "Feather"
+  },
+  "翠绿猎人的笃定": {
+    "set": "ViridescentVenerer",
+    "slot": "Sand"
+  },
+  "翠绿猎人的容器": {
+    "set": "ViridescentVenerer",
+    "slot": "Goblet"
+  },
+  "翠绿的猎人之冠": {
+    "set": "ViridescentVenerer",
+    "slot": "Head"
+  },
+  "乐团的晨光": {
+    "set": "WandererTroupe",
+    "slot": "Flower"
+  },
+  "琴师的箭羽": {
+    "set": "WandererTroupe",
+    "slot": "Feather"
+  },
+  "终幕的时计": {
+    "set": "WandererTroupe",
+    "slot": "Sand"
+  },
+  "终末的时计": {
+    "set": "WandererTroupe",
+    "slot": "Sand"
+  },
+  "吟游者之壶": {
+    "set": "WandererTroupe",
+    "slot": "Goblet"
+  },
+  "指挥的礼帽": {
+    "set": "WandererTroupe",
+    "slot": "Head"
+  },
+  "战狂的蔷薇": {
+    "set": "Berserker",
+    "slot": "Flower"
+  },
+  "战狂的翎羽": {
+    "set": "Berserker",
+    "slot": "Feather"
+  },
+  "战狂的时计": {
+    "set": "Berserker",
+    "slot": "Sand"
+  },
+  "战狂的骨杯": {
+    "set": "Berserker",
+    "slot": "Goblet"
+  },
+  "战狂的鬼面": {
+    "set": "Berserker",
+    "slot": "Head"
+  },
+  "勇士的勋章": {
+    "set": "BraveHeart",
+    "slot": "Flower"
+  },
+  "勇士的期许": {
+    "set": "BraveHeart",
+    "slot": "Feather"
+  },
+  "勇士的坚毅": {
+    "set": "BraveHeart",
+    "slot": "Sand"
+  },
+  "勇士的壮行": {
+    "set": "BraveHeart",
+    "slot": "Goblet"
+  },
+  "勇士的冠冕": {
+    "set": "BraveHeart",
+    "slot": "Head"
+  },
+  "守护之花": {
+    "set": "DefenderWill",
+    "slot": "Flower"
+  },
+  "守护徽印": {
+    "set": "DefenderWill",
+    "slot": "Feather"
+  },
+  "守护座钟": {
+    "set": "DefenderWill",
+    "slot": "Sand"
+  },
+  "守护之皿": {
+    "set": "DefenderWill",
+    "slot": "Goblet"
+  },
+  "守护束带": {
+    "set": "DefenderWill",
+    "slot": "Head"
+  },
+  "流放者之花": {
+    "set": "Exile",
+    "slot": "Flower"
+  },
+  "流放者之羽": {
+    "set": "Exile",
+    "slot": "Feather"
+  },
+  "流放者怀表": {
+    "set": "Exile",
+    "slot": "Sand"
+  },
+  "流放者之杯": {
+    "set": "Exile",
+    "slot": "Goblet"
+  },
+  "流放者头冠": {
+    "set": "Exile",
+    "slot": "Head"
+  },
+  "赌徒的胸花": {
+    "set": "Gambler",
+    "slot": "Flower"
+  },
+  "赌徒的羽饰": {
+    "set": "Gambler",
+    "slot": "Feather"
+  },
+  "赌徒的怀表": {
+    "set": "Gambler",
+    "slot": "Sand"
+  },
+  "赌徒的骰盅": {
+    "set": "Gambler",
+    "slot": "Goblet"
+  },
+  "赌徒的耳环": {
+    "set": "Gambler",
+    "slot": "Head"
+  },
+  "教官的胸花": {
+    "set": "Instructor",
+    "slot": "Flower"
+  },
+  "教官的羽饰": {
+    "set": "Instructor",
+    "slot": "Feather"
+  },
+  "教官的怀表": {
+    "set": "Instructor",
+    "slot": "Sand"
+  },
+  "教官的茶杯": {
+    "set": "Instructor",
+    "slot": "Goblet"
+  },
+  "教官的帽子": {
+    "set": "Instructor",
+    "slot": "Head"
+  },
+  "武人的红花": {
+    "set": "MartialArtist",
+    "slot": "Flower"
+  },
+  "武人的羽饰": {
+    "set": "MartialArtist",
+    "slot": "Feather"
+  },
+  "武人的水漏": {
+    "set": "MartialArtist",
+    "slot": "Sand"
+  },
+  "武人的酒杯": {
+    "set": "MartialArtist",
+    "slot": "Goblet"
+  },
+  "武人的头巾": {
+    "set": "MartialArtist",
+    "slot": "Head"
+  },
+  "祭水礼冠": {
+    "set": "PrayersForDestiny",
+    "slot": "Head"
+  },
+  "祭火礼冠": {
+    "set": "PrayersForIllumination",
+    "slot": "Head"
+  },
+  "祭雷礼冠": {
+    "set": "PrayersForWisdom",
+    "slot": "Head"
+  },
+  "祭冰礼冠": {
+    "set": "PrayersToSpringtime",
+    "slot": "Head"
+  },
+  "故人之心": {
+    "set": "ResolutionOfSojourner",
+    "slot": "Flower"
+  },
+  "归乡之羽": {
+    "set": "ResolutionOfSojourner",
+    "slot": "Feather"
+  },
+  "逐光之石": {
+    "set": "ResolutionOfSojourner",
+    "slot": "Sand"
+  },
+  "异国之盏": {
+    "set": "ResolutionOfSojourner",
+    "slot": "Goblet"
+  },
+  "感别之冠": {
+    "set": "ResolutionOfSojourner",
+    "slot": "Head"
+  },
+  "感別之冠": {
+    "set": "ResolutionOfSojourner",
+    "slot": "Head"
+  },
+  "学士的书签": {
+    "set": "Scholar",
+    "slot": "Flower"
+  },
+  "学士的羽笔": {
+    "set": "Scholar",
+    "slot": "Feather"
+  },
+  "学士的时钟": {
+    "set": "Scholar",
+    "slot": "Sand"
+  },
+  "学士的墨杯": {
+    "set": "Scholar",
+    "slot": "Goblet"
+  },
+  "学士的镜片": {
+    "set": "Scholar",
+    "slot": "Head"
+  },
+  "奇迹之花": {
+    "set": "TinyMiracle",
+    "slot": "Flower"
+  },
+  "奇迹之羽": {
+    "set": "TinyMiracle",
+    "slot": "Feather"
+  },
+  "奇迹之沙": {
+    "set": "TinyMiracle",
+    "slot": "Sand"
+  },
+  "奇迹之杯": {
+    "set": "TinyMiracle",
+    "slot": "Goblet"
+  },
+  "奇迹耳坠": {
+    "set": "TinyMiracle",
+    "slot": "Head"
+  },
+  "冒险家之花": {
+    "set": "Adventurer",
+    "slot": "Flower"
+  },
+  "冒险家尾羽": {
+    "set": "Adventurer",
+    "slot": "Feather"
+  },
+  "冒险家怀表": {
+    "set": "Adventurer",
+    "slot": "Sand"
+  },
+  "冒险家金杯": {
+    "set": "Adventurer",
+    "slot": "Goblet"
+  },
+  "冒险家头带": {
+    "set": "Adventurer",
+    "slot": "Head"
+  },
+  "幸运儿绿花": {
+    "set": "LuckyDog",
+    "slot": "Flower"
+  },
+  "幸运儿鹰羽": {
+    "set": "LuckyDog",
+    "slot": "Feather"
+  },
+  "幸运儿沙漏": {
+    "set": "LuckyDog",
+    "slot": "Sand"
+  },
+  "幸运儿之杯": {
+    "set": "LuckyDog",
+    "slot": "Goblet"
+  },
+  "幸运儿银冠": {
+    "set": "LuckyDog",
+    "slot": "Head"
+  },
+  "游医的银莲": {
+    "set": "TravelingDoctor",
+    "slot": "Flower"
+  },
+  "游医的枭羽": {
+    "set": "TravelingDoctor",
+    "slot": "Feather"
+  },
+  "游医的怀钟": {
+    "set": "TravelingDoctor",
+    "slot": "Sand"
+  },
+  "游医的药壶": {
+    "set": "TravelingDoctor",
+    "slot": "Goblet"
+  },
+  "游医的方巾": {
+    "set": "TravelingDoctor",
+    "slot": "Head"
+  },
+  "勋绩之花": {
+    "set": "TenacityOfTheMillelith",
+    "slot": "Flower"
+  },
+  "昭武翎羽": {
+    "set": "TenacityOfTheMillelith",
+    "slot": "Feather"
+  },
+  "金铜时晷": {
+    "set": "TenacityOfTheMillelith",
+    "slot": "Sand"
+  },
+  "盟誓金爵": {
+    "set": "TenacityOfTheMillelith",
+    "slot": "Goblet"
+  },
+  "将帅兜鍪": {
+    "set": "TenacityOfTheMillelith",
+    "slot": "Head"
+  },
+  "无垢之花": {
+    "set": "PaleFlame",
+    "slot": "Flower"
+  },
+  "贤医之羽": {
+    "set": "PaleFlame",
+    "slot": "Feather"
+  },
+  "停摆之刻": {
+    "set": "PaleFlame",
+    "slot": "Sand"
+  },
+  "超越之盏": {
+    "set": "PaleFlame",
+    "slot": "Goblet"
+  },
+  "嗤笑之面": {
+    "set": "PaleFlame",
+    "slot": "Head"
+  },
+  "明威之镡": {
+    "set": "EmblemOfSeveredFate",
+    "slot": "Flower"
+  },
+  "切落之羽": {
+    "set": "EmblemOfSeveredFate",
+    "slot": "Feather"
+  },
+  "雷云之笼": {
+    "set": "EmblemOfSeveredFate",
+    "slot": "Sand"
+  },
+  "绯花之壶": {
+    "set": "EmblemOfSeveredFate",
+    "slot": "Goblet"
+  },
+  "华饰之兜": {
+    "set": "EmblemOfSeveredFate",
+    "slot": "Head"
+  },
+  "羁缠之花": {
+    "set": "ShimenawaReminiscence",
+    "slot": "Flower"
+  },
+  "思忆之矢": {
+    "set": "ShimenawaReminiscence",
+    "slot": "Feather"
+  },
+  "朝露之时": {
+    "set": "ShimenawaReminiscence",
+    "slot": "Sand"
+  },
+  "祈望之心": {
+    "set": "ShimenawaReminiscence",
+    "slot": "Goblet"
+  },
+  "无常之面": {
+    "set": "ShimenawaReminiscence",
+    "slot": "Head"
+  },
+  "荣花之期": {
+    "set": "HuskOfOpulentDreams",
+    "slot": "Flower"
+  },
+  "华馆之羽": {
+    "set": "HuskOfOpulentDreams",
+    "slot": "Feather"
+  },
+  "众生之谣": {
+    "set": "HuskOfOpulentDreams",
+    "slot": "Sand"
+  },
+  "梦醒之瓢": {
+    "set": "HuskOfOpulentDreams",
+    "slot": "Goblet"
+  },
+  "形骸之笠": {
+    "set": "HuskOfOpulentDreams",
+    "slot": "Head"
+  },
+  "海染之花": {
+    "set": "OceanHuedClam",
+    "slot": "Flower"
+  },
+  "渊宫之羽": {
+    "set": "OceanHuedClam",
+    "slot": "Feather"
+  },
+  "渊宮之羽": {
+    "set": "OceanHuedClam",
+    "slot": "Feather"
+  },
+  "离别之贝": {
+    "set": "OceanHuedClam",
+    "slot": "Sand"
+  },
+  "离別之贝": {
+    "set": "OceanHuedClam",
+    "slot": "Sand"
+  },
+  "真珠之笼": {
+    "set": "OceanHuedClam",
+    "slot": "Goblet"
+  },
+  "海祇之冠": {
+    "set": "OceanHuedClam",
+    "slot": "Head"
+  },
+  "生灵之华": {
+    "set": "VermillionHereafter",
+    "slot": "Flower"
+  },
+  "阳辔之遗": {
+    "set": "VermillionHereafter",
+    "slot": "Sand"
+  },
+  "潜光片羽": {
+    "set": "VermillionHereafter",
+    "slot": "Feather"
+  },
+  "结契之刻": {
+    "set": "VermillionHereafter",
+    "slot": "Goblet"
+  },
+  "虺雷之姿": {
+    "set": "VermillionHereafter",
+    "slot": "Head"
+  },
+  "魂香之花": {
+    "set": "EchoesOfAnOffering",
+    "slot": "Flower"
+  },
+  "祝祀之凭": {
+    "set": "EchoesOfAnOffering",
+    "slot": "Sand"
+  },
+  "垂玉之叶": {
+    "set": "EchoesOfAnOffering",
+    "slot": "Feather"
+  },
+  "涌泉之盏": {
+    "set": "EchoesOfAnOffering",
+    "slot": "Goblet"
+  },
+  "浮溯之珏": {
+    "set": "EchoesOfAnOffering",
+    "slot": "Head"
+  },
+  "迷宫的游人": {
+    "set": "DeepwoodMemories",
+    "slot": "Flower"
+  },
+  "迷宮的游人": {
+    "set": "DeepwoodMemories",
+    "slot": "Flower"
+  },
+  "翠蔓的智者": {
+    "set": "DeepwoodMemories",
+    "slot": "Feather"
+  },
+  "贤智的定期": {
+    "set": "DeepwoodMemories",
+    "slot": "Sand"
+  },
+  "迷误者之灯": {
+    "set": "DeepwoodMemories",
+    "slot": "Goblet"
+  },
+  "月桂的宝冠": {
+    "set": "DeepwoodMemories",
+    "slot": "Head"
+  },
+  "梦中的铁花": {
+    "set": "GildedDreams",
+    "slot": "Flower"
+  },
+  "裁断的翎羽": {
+    "set": "GildedDreams",
+    "slot": "Feather"
+  },
+  "沉金的岁月": {
+    "set": "GildedDreams",
+    "slot": "Sand"
+  },
+  "如蜜的终宴": {
+    "set": "GildedDreams",
+    "slot": "Goblet"
+  },
+  "沙王的投影": {
+    "set": "GildedDreams",
+    "slot": "Head"
+  },
+  "月女的华彩": {
+    "set": "FlowerOfParadiseLost",
+    "slot": "Flower"
+  },
+  "谢落的筵席": {
+    "set": "FlowerOfParadiseLost",
+    "slot": "Feather"
+  },
+  "凝结的时刻": {
+    "set": "FlowerOfParadiseLost",
+    "slot": "Sand"
+  },
+  "守秘的魔瓶": {
+    "set": "FlowerOfParadiseLost",
+    "slot": "Goblet"
+  },
+  "紫晶的花冠": {
+    "set": "FlowerOfParadiseLost",
+    "slot": "Head"
+  },
+  "众王之都的开端": {
+    "set": "DesertPavilionChronicle",
+    "slot": "Flower"
+  },
+  "黄金邦国的结末": {
+    "set": "DesertPavilionChronicle",
+    "slot": "Feather"
+  },
+  "失落迷途的机芯": {
+    "set": "DesertPavilionChronicle",
+    "slot": "Sand"
+  },
+  "迷醉长梦的守护": {
+    "set": "DesertPavilionChronicle",
+    "slot": "Goblet"
+  },
+  "流沙贵嗣的遗宝": {
+    "set": "DesertPavilionChronicle",
+    "slot": "Head"
+  },
+  "恶龙的单片镜": {
+    "set": "NymphsDream",
+    "slot": "Head"
+  },
+  "坏巫师的羽杖": {
+    "set": "NymphsDream",
+    "slot": "Feather"
+  },
+  "旅途中的鲜花": {
+    "set": "NymphsDream",
+    "slot": "Flower"
+  },
+  "旅途中的鮮花": {
+    "set": "NymphsDream",
+    "slot": "Flower"
+  },
+  "水仙的时时刻刻": {
+    "set": "NymphsDream",
+    "slot": "Sand"
+  },
+  "勇者们的茶会": {
+    "set": "NymphsDream",
+    "slot": "Goblet"
+  },
+  "灵光明烁之心": {
+    "set": "VourukashasGlow",
+    "slot": "Head"
+  },
+  "琦色灵彩之羽": {
+    "set": "VourukashasGlow",
+    "slot": "Feather"
+  },
+  "灵光源起之蕊": {
+    "set": "VourukashasGlow",
+    "slot": "Flower"
+  },
+  "久远花落之时": {
+    "set": "VourukashasGlow",
+    "slot": "Sand"
+  },
+  "无边酣乐之筵": {
+    "set": "VourukashasGlow",
+    "slot": "Goblet"
+  },
+  "猎人的胸花": {
+    "set": "MarechausseeHunter",
+    "slot": "Flower"
+  },
+  "杰作的序曲": {
+    "set": "MarechausseeHunter",
+    "slot": "Feather"
+  },
+  "傑作的序曲": {
+    "set": "MarechausseeHunter",
+    "slot": "Feather"
+  },
+  "裁判的时刻": {
+    "set": "MarechausseeHunter",
+    "slot": "Sand"
+  },
+  "遗忘的容器": {
+    "set": "MarechausseeHunter",
+    "slot": "Goblet"
+  },
+  "老兵的容颜": {
+    "set": "MarechausseeHunter",
+    "slot": "Head"
+  },
+  "黄金乐曲的变奏": {
+    "set": "GoldenTroupe",
+    "slot": "Flower"
+  },
+  "黃金乐曲的变奏": {
+    "set": "GoldenTroupe",
+    "slot": "Flower"
+  },
+  "黄金飞鸟的落羽": {
+    "set": "GoldenTroupe",
+    "slot": "Feather"
+  },
+  "黃金飞鸟的落羽": {
+    "set": "GoldenTroupe",
+    "slot": "Feather"
+  },
+  "黄金时代的先声": {
+    "set": "GoldenTroupe",
+    "slot": "Sand"
+  },
+  "黃金时代的先声": {
+    "set": "GoldenTroupe",
+    "slot": "Sand"
+  },
+  "黄金之夜的喧嚣": {
+    "set": "GoldenTroupe",
+    "slot": "Goblet"
+  },
+  "黄金之夜的喧器": {
+    "set": "GoldenTroupe",
+    "slot": "Goblet"
+  },
+  "黃金之夜的喧嚣": {
+    "set": "GoldenTroupe",
+    "slot": "Goblet"
+  },
+  "黃金之夜的喧器": {
+    "set": "GoldenTroupe",
+    "slot": "Goblet"
+  },
+  "黄金剧团的奖赏": {
+    "set": "GoldenTroupe",
+    "slot": "Head"
+  },
+  "黃金剧团的奖賞": {
+    "set": "GoldenTroupe",
+    "slot": "Head"
+  },
+  "昔时传奏之诗": {
+    "set": "SongOfDaysPast",
+    "slot": "Head"
+  },
+  "昔时浮想之思": {
+    "set": "SongOfDaysPast",
+    "slot": "Feather"
+  },
+  "昔时遗落之誓": {
+    "set": "SongOfDaysPast",
+    "slot": "Flower"
+  },
+  "昔时回映之音": {
+    "set": "SongOfDaysPast",
+    "slot": "Sand"
+  },
+  "昔时应许之梦": {
+    "set": "SongOfDaysPast",
+    "slot": "Goblet"
+  },
+  "慈爱的淑女帽": {
+    "set": "NighttimeWhispersInTheEchoingWoods",
+    "slot": "Head"
+  },
+  "诚恳的蘸水笔": {
+    "set": "NighttimeWhispersInTheEchoingWoods",
+    "slot": "Feather"
+  },
+  "无私的妆饰花": {
+    "set": "NighttimeWhispersInTheEchoingWoods",
+    "slot": "Flower"
+  },
+  "忠实的砂时计": {
+    "set": "NighttimeWhispersInTheEchoingWoods",
+    "slot": "Sand"
+  },
+  "慷慨的墨水瓶": {
+    "set": "NighttimeWhispersInTheEchoingWoods",
+    "slot": "Goblet"
+  },
+  "异想零落的圆舞": {
+    "set": "FragmentOfHarmonicWhimsy",
+    "slot": "Head"
+  },
+  "異想零落的圆舞": {
+    "set": "FragmentOfHarmonicWhimsy",
+    "slot": "Head"
+  },
+  "古海玄幽的夜想": {
+    "set": "FragmentOfHarmonicWhimsy",
+    "slot": "Feather"
+  },
+  "谐律交响的前奏": {
+    "set": "FragmentOfHarmonicWhimsy",
+    "slot": "Flower"
+  },
+  "命途轮转的谐谑": {
+    "set": "FragmentOfHarmonicWhimsy",
+    "slot": "Sand"
+  },
+  "灵露倾洒的狂诗": {
+    "set": "FragmentOfHarmonicWhimsy",
+    "slot": "Goblet"
+  },
+  "失冕的宝冠": {
+    "set": "UnfinishedReverie",
+    "slot": "Head"
+  },
+  "褪光的翠尾": {
+    "set": "UnfinishedReverie",
+    "slot": "Feather"
+  },
+  "暗结的明花": {
+    "set": "UnfinishedReverie",
+    "slot": "Flower"
+  },
+  "举业的识刻": {
+    "set": "UnfinishedReverie",
+    "slot": "Sand"
+  },
+  "筹谋的共樽": {
+    "set": "UnfinishedReverie",
+    "slot": "Goblet"
+  },
+  "魔战士的羽面": {
+    "set": "ScrollOfTheHeroOfCinderCity",
+    "slot": "Head"
+  },
+  "巡山客的信标": {
+    "set": "ScrollOfTheHeroOfCinderCity",
+    "slot": "Feather"
+  },
+  "驯兽师的护符": {
+    "set": "ScrollOfTheHeroOfCinderCity",
+    "slot": "Flower"
+  },
+  "秘术家的金盘": {
+    "set": "ScrollOfTheHeroOfCinderCity",
+    "slot": "Sand"
+  },
+  "游学者的爪杯": {
+    "set": "ScrollOfTheHeroOfCinderCity",
+    "slot": "Goblet"
+  },
+  "诸圣的礼冠": {
+    "set": "ObsidianCodex",
+    "slot": "Head"
+  },
+  "灵髓的根脉": {
+    "set": "ObsidianCodex",
+    "slot": "Feather"
+  },
+  "灵髓的根脈": {
+    "set": "ObsidianCodex",
+    "slot": "Feather"
+  },
+  "异种的期许": {
+    "set": "ObsidianCodex",
+    "slot": "Flower"
+  },
+  "異种的期许": {
+    "set": "ObsidianCodex",
+    "slot": "Flower"
+  },
+  "夜域的迷思": {
+    "set": "ObsidianCodex",
+    "slot": "Sand"
+  },
+  "纷争的前宴": {
+    "set": "ObsidianCodex",
+    "slot": "Goblet"
+  },
+  "深廊的遂失之冕": {
+    "set": "FinaleOfTheDeepGalleries",
+    "slot": "Head"
+  },
+  "深廊的漫远之约": {
+    "set": "FinaleOfTheDeepGalleries",
+    "slot": "Feather"
+  },
+  "深廊的回奏之歌": {
+    "set": "FinaleOfTheDeepGalleries",
+    "slot": "Flower"
+  },
+  "深廊的湮落之刻": {
+    "set": "FinaleOfTheDeepGalleries",
+    "slot": "Sand"
+  },
+  "深廊的饫赐之宴": {
+    "set": "FinaleOfTheDeepGalleries",
+    "slot": "Goblet"
+  },
+  "被浸染的缨盔": {
+    "set": "LongNightsOath",
+    "slot": "Head"
+  },
+  "夜鸣莺的尾羽": {
+    "set": "LongNightsOath",
+    "slot": "Feather"
+  },
+  "执灯人的誓词": {
+    "set": "LongNightsOath",
+    "slot": "Flower"
+  },
+  "不死者的哀铃": {
+    "set": "LongNightsOath",
+    "slot": "Sand"
+  },
+  "未吹响的号角": {
+    "set": "LongNightsOath",
+    "slot": "Goblet"
+  },
+  "流离者的晶泪": {
+    "set": "SpinMoonSerenade",
+    "slot": "Flower"
+  },
+  "流离者的晶淚": {
+    "set": "SpinMoonSerenade",
+    "slot": "Flower"
+  },
+  "受福者的白羽": {
+    "set": "SpinMoonSerenade",
+    "slot": "Feather"
+  },
+  "祭霜者的迷狂": {
+    "set": "SpinMoonSerenade",
+    "slot": "Sand"
+  },
+  "至纯者的欢荣": {
+    "set": "SpinMoonSerenade",
+    "slot": "Goblet"
+  },
+  "司信者的圣冕": {
+    "set": "SpinMoonSerenade",
+    "slot": "Head"
+  },
+  "渴真之花": {
+    "set": "RealmMirrorNight",
+    "slot": "Flower"
+  },
+  "深罪之羽": {
+    "set": "RealmMirrorNight",
+    "slot": "Feather"
+  },
+  "谕告之钟": {
+    "set": "RealmMirrorNight",
+    "slot": "Sand"
+  },
+  "满溢之壶": {
+    "set": "RealmMirrorNight",
+    "slot": "Goblet"
+  },
+  "永劫之冕": {
+    "set": "RealmMirrorNight",
+    "slot": "Head"
+  },
+  "献与月的华梦": {
+    "set": "AubadeOfMorningstarAndMoon",
+    "slot": "Flower"
+  },
+  "献与月的离光": {
+    "set": "AubadeOfMorningstarAndMoon",
+    "slot": "Feather"
+  },
+  "献与月的终时": {
+    "set": "AubadeOfMorningstarAndMoon",
+    "slot": "Sand"
+  },
+  "献与月的酹祭": {
+    "set": "AubadeOfMorningstarAndMoon",
+    "slot": "Goblet"
+  },
+  "献与月的银冕": {
+    "set": "AubadeOfMorningstarAndMoon",
+    "slot": "Head"
+  },
+  "风花的箴铭": {
+    "set": "ADayCarvedFromRisingWinds",
+    "slot": "Flower"
+  },
+  "晨光的明誓": {
+    "set": "ADayCarvedFromRisingWinds",
+    "slot": "Feather"
+  },
+  "春律的片刻": {
+    "set": "ADayCarvedFromRisingWinds",
+    "slot": "Sand"
+  },
+  "未言的宴话": {
+    "set": "ADayCarvedFromRisingWinds",
+    "slot": "Goblet"
+  },
+  "哀慕的恋歌": {
+    "set": "ADayCarvedFromRisingWinds",
+    "slot": "Head"
+  }
+}
