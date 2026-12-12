@@ -1,24 +1,28 @@
-//! 原神圣遗物批量标记工具 —— 完全复用 yas 的遍历逻辑
+#![feature(coroutines, coroutine_trait)]
+//! 原神圣遗物批量标记工具 —— 完全复用 yas 的遍历骨架
 //!
-//! 与 yas_artifact 共用同一套：
-//!   - GameInfoBuilder：查找窗口 + ShowWindow + SetForegroundWindow（自动切到原神前台）+ DPI 感知
-//!   - GenshinRepositoryScanController：move_to / scroll_rows / wait_until_switched
-//!   - window_info 布局（各分辨率的网格坐标）
-//!
-//! 标记动作：按全局行列定位 → 点开圣遗物 → 等详情面板刷新 → 点击固定位置的五角星
+//! 直接驱动 yas 原版的 GenshinRepositoryScanController::get_generator()：
+//!   - 行列 move_to / 点击 / wait_until_switched / 翻页 / 尾行 / 右键中断 全是原版逻辑
+//!   - 每个 yield 对应一个格子（与 artifact_scanner 的 OCR 流程完全同一个生成器）
+//!   - 唯一差别：yield 后不截图不做 OCR，只在命中 target 格子时切去点五角星，再还原鼠标
 //!
 //! 用法：
 //!   yas_marker.exe "1,1 2,3 7,5"
-//!   yas_marker.exe --file targets.txt --star-x 1464 --star-y 413
-//!   yas_marker.exe "1,1 2,3" --star-relative --star-x 1464 --star-y 369
+//!   yas_marker.exe --file targets.txt --star-relative --star-x 1464 --star-y 368
+//!   yas_marker.exe --check --star-relative --star-x 1464 --star-y 368
 
 use anyhow::{anyhow, Result};
 use clap::Parser;
+use std::cell::RefCell;
+use std::collections::HashSet;
 use std::fs;
+use std::ops::{Coroutine, CoroutineState};
+use std::pin::Pin;
+use std::rc::Rc;
 
 use yas::capture::{Capturer, GenericCapturer};
 use yas::game_info::GameInfoBuilder;
-use yas::positioning::{Pos, Rect};
+use yas::positioning::Rect;
 use yas::system_control::SystemControl;
 use yas::utils;
 use yas::window_info::{
@@ -26,13 +30,43 @@ use yas::window_info::{
 };
 use yas_genshin::scanner_controller::repository_layout::{
     GenshinRepositoryScanController, GenshinRepositoryScanControllerWindowInfo,
-    GenshinRepositoryScannerLogicConfig, ScrollResult,
+    GenshinRepositoryScannerLogicConfig, ReturnResult,
 };
 
+// 取当前鼠标屏幕坐标：点五角星前记下格子落点，点完还原，
+// 保证 generator 翻页时鼠标仍在列表区（否则滚轮会滚到详情面板上）。
+#[cfg(windows)]
+#[repr(C)]
+struct WinPoint {
+    x: i32,
+    y: i32,
+}
+
+#[cfg(windows)]
+#[link(name = "user32")]
+unsafe extern "system" {
+    fn GetCursorPos(lp_point: *mut WinPoint) -> i32;
+}
+
+fn get_mouse_pos() -> (i32, i32) {
+    #[cfg(windows)]
+    {
+        let mut p = WinPoint { x: 0, y: 0 };
+        unsafe {
+            GetCursorPos(&mut p);
+        }
+        (p.x, p.y)
+    }
+    #[cfg(not(windows))]
+    {
+        (0, 0)
+    }
+}
+
 #[derive(Parser, Debug)]
-#[command(name = "yas_marker", version, about = "原神圣遗物批量标记工具（复用 yas 遍历逻辑）")]
+#[command(name = "yas_marker", version, about = "原神圣遗物批量标记工具（复用 yas 遍历骨架）")]
 struct Args {
-    /// 行列列表，格式 "行,列 行,列 ..."；行=全局行号(从1开始，可超过每页行数)，列=列号(从1开始)
+    /// 行列列表，格式 "行,列 行,列 ..."；行=全局行号(从1开始)，列=列号(从1开始)
     #[arg(default_value = "")]
     targets: String,
 
@@ -45,15 +79,15 @@ struct Args {
     star_x: i32,
 
     /// 五角星 Y 坐标
-    #[arg(long, default_value_t = 413)]
+    #[arg(long, default_value_t = 368)]
     star_y: i32,
 
     /// 五角星坐标相对游戏客户区（默认按屏幕绝对坐标）
     #[arg(long, default_value_t = false)]
     star_relative: bool,
 
-    /// 点开圣遗物后额外等待详情面板出现的毫秒数
-    #[arg(long, default_value_t = 350)]
+    /// 命中 target 时，点五角星前的额外等待毫秒数（0 表示不额外等待）
+    #[arg(long, default_value_t = 0)]
     panel_wait: u32,
 
     /// 每次点击五角星后的间隔毫秒数
@@ -105,8 +139,8 @@ fn parse_pairs(text: &str) -> Vec<(usize, usize)> {
 }
 
 fn run(args: &Args) -> Result<()> {
-    // 与 0712 原版 ArtifactScannerApplication::run() 完全一致的用法：
-    // 先 GameInfoBuilder::build()（其内部 ShowWindow + SetForegroundWindow 切到原神前台），
+    // 与 0712 原版 ArtifactScannerApplication::run() 完全一致的顺序：
+    // 先 GameInfoBuilder::build()（内部 ShowWindow + SetForegroundWindow 切到原神前台），
     // 再检查管理员权限。不额外添加任何置前逻辑。
     let game_info = GameInfoBuilder::new()
         .add_local_window_name("原神")
@@ -119,29 +153,6 @@ fn run(args: &Args) -> Result<()> {
         return Err(anyhow!("请以管理员身份运行：右键 BAT → 以管理员身份运行"));
     }
 
-    // ---- 汇总要标记的行列 ----
-    let mut text = args.targets.clone();
-    if let Some(path) = &args.file {
-        text.push('\n');
-        text.push_str(&fs::read_to_string(path)?);
-    }
-    if args.targets.trim().is_empty() && args.file.is_none() {
-        let default = std::env::current_dir()?.join("targets.txt");
-        if default.exists() {
-            text = fs::read_to_string(&default)?;
-        }
-    }
-
-    let mut targets = parse_pairs(&text);
-    targets.sort(); // 行优先排序，翻页只向下单向进行
-    targets.dedup();
-    if targets.is_empty() && !args.check {
-        return Err(anyhow!(
-            "没有有效的标记目标。请传入行列，如 \"1,1 2,3 7,5\"，或用 --file 指定文件。"
-        ));
-    }
-
-    // game_info 已在函数开头构建（含切前台），此处直接复用
     println!("窗口: {:?}  分辨率: {:?}", game_info.window, game_info.resolution_family);
 
     let repo = get_window_info_repository();
@@ -155,24 +166,21 @@ fn run(args: &Args) -> Result<()> {
     let cols = window_info.genshin_repository_item_col as usize;
 
     let config = GenshinRepositoryScannerLogicConfig::default();
+    // max_row = -1 → as usize 是极大值，原版 generator 不会因最大行数提前 break
     let mut controller =
         GenshinRepositoryScanController::new(&repo, config, game_info.clone(), true)?;
 
-    // 独立的 SystemControl 用于点击（controller 的 system_control 是私有字段）
     let mut sys = SystemControl::new();
 
-    // 五角星屏幕坐标
     let origin = game_info.window.to_rect_f64().origin();
     let (star_x, star_y) = if args.star_relative {
         (origin.x as i32 + args.star_x, origin.y as i32 + args.star_y)
     } else {
         (args.star_x, args.star_y)
     };
-
     println!("五角星屏幕坐标: ({}, {})", star_x, star_y);
 
     // ================= 校验模式 =================
-    // 点开第一件圣遗物让详情面板/五角星出现，扫描黄色像素求质心，报告与设定坐标的偏差。
     if args.check {
         println!("\n===== 校验模式：不会执行任何标记 =====");
         println!("请在原神圣遗物背包界面、列表已滚到最顶部。");
@@ -183,7 +191,6 @@ fn run(args: &Args) -> Result<()> {
         sys.mouse_click()?;
         utils::sleep(1200);
 
-        // 以设定坐标为中心取 140x140 区域，扫描黄色像素求质心
         let half = 70i32;
         let region = Rect {
             left: star_x - half,
@@ -200,7 +207,6 @@ fn run(args: &Args) -> Result<()> {
             for xx in 0..region.width {
                 let p = img.get_pixel(xx as u32, yy as u32);
                 let (r, g, b) = (p.0[0] as i32, p.0[1] as i32, p.0[2] as i32);
-                // 黄色五角星：高红、中高绿、低蓝
                 if r > 200 && g > 140 && g < 240 && b < 110 {
                     sx += (region.left + xx) as f64;
                     sy += (region.top + yy) as f64;
@@ -210,7 +216,7 @@ fn run(args: &Args) -> Result<()> {
         }
 
         if n == 0 {
-            println!("【结果】在设定坐标周围 ±40px 内未找到黄色五角星。");
+            println!("【结果】在设定坐标周围 ±70px 内未找到黄色五角星。");
             println!("可能原因：五角星未出现 / 坐标不对 / 窗口位置变了。");
         } else {
             let cx = sx / n as f64;
@@ -226,7 +232,6 @@ fn run(args: &Args) -> Result<()> {
             }
         }
 
-        // 鼠标停在设定坐标，供肉眼复核
         sys.mouse_move_to(star_x, star_y)?;
         println!("鼠标已停在设定坐标上 8 秒，请肉眼确认是否压在五角星上（不会点击）……");
         utils::sleep(8000);
@@ -235,73 +240,94 @@ fn run(args: &Args) -> Result<()> {
     }
     // ================= 校验模式结束 =================
 
-    println!("每页 {} 行 x {} 列；待标记 {} 个", per_page, cols, targets.len());
-    println!("开始标记（扫描中按鼠标右键可中断）……");
-
-    // ---- 与 yas 一致：先点 (0,0) 进入圣遗物视图并采样 flag 初始色 ----
-    controller.move_to(0, 0);
-    sys.mouse_click()?;
-    utils::sleep(1000);
-    controller.sample_initial_color()?;
-
-    let mut top_row = 0usize; // 屏幕第 0 行对应的全局行号（0 基）
-    let mut done = 0usize;
-
-    let total = targets.len();
-    for &(gr, gc) in &targets {
-        if utils::is_rmb_down() {
-            println!("检测到右键，中断。");
-            break;
+    // ---- 汇总要标记的行列（全局 0 基） ----
+    let mut text = args.targets.clone();
+    if let Some(path) = &args.file {
+        text.push('\n');
+        text.push_str(&fs::read_to_string(path)?);
+    }
+    if args.targets.trim().is_empty() && args.file.is_none() {
+        let default = std::env::current_dir()?.join("targets.txt");
+        if default.exists() {
+            text = fs::read_to_string(&default)?;
         }
-        if gc >= cols {
-            println!("警告：列 {} 超过每页列数 {}，跳过", gc + 1, cols);
-            continue;
-        }
-
-        let mut screen_row = gr as isize - top_row as isize;
-        // 与 yas 一致：单次最多滚一页，循环直到目标行进入可视区
-        let mut scroll_failed = false;
-        while screen_row >= per_page as isize {
-            let last_visible = per_page as isize - 1;
-            let need = (per_page as isize).min(screen_row - last_visible);
-            match controller.scroll_rows(need as i32) {
-                ScrollResult::TimeLimitExceeded | ScrollResult::Failed => {
-                    println!("翻页失败，中断。");
-                    scroll_failed = true;
-                    break;
-                }
-                ScrollResult::Interrupt => {
-                    println!("翻页被中断。");
-                    scroll_failed = true;
-                    break;
-                }
-                _ => {}
-            }
-            top_row += need as usize;
-            screen_row = gr as isize - top_row as isize;
-        }
-        if scroll_failed {
-            break;
-        }
-        if screen_row < 0 {
-            println!("警告：全局行 {} 已滚过，跳过", gr + 1);
-            continue;
-        }
-
-        // 点开圣遗物 → 等详情面板刷新 → 点五角星
-        controller.move_to(screen_row as usize, gc);
-        sys.mouse_click()?;
-        let _ = controller.wait_until_switched(); // 用 yas 的池颜色变化判定面板切换
-        utils::sleep(args.panel_wait);
-        sys.mouse_move_to(star_x, star_y)?;
-        sys.mouse_click()?;
-        utils::sleep(args.click_interval);
-
-        done += 1;
-        println!("已标记 {}/{}：全局行 {} 列 {}", done, total, gr + 1, gc + 1);
     }
 
-    println!("完成，共标记 {} 个。", done);
+    let targets: HashSet<(usize, usize)> = parse_pairs(&text).into_iter().collect();
+    if targets.is_empty() {
+        return Err(anyhow!(
+            "没有有效的标记目标。请传入行列，如 \"1,1 2,3 7,5\"，或用 --file 指定文件。"
+        ));
+    }
+    for &(gr, gc) in &targets {
+        if gc >= cols {
+            println!("警告：列 {} 超过每页列数 {}，该目标不会命中", gc + 1, cols);
+        }
+    }
+
+    // 让原版 generator 遍历到"最深的 target 行"即可（不必扫完整背包）。
+    // 行数从 0 基全局行算：item_count = (max_row + 1) * cols。
+    let max_row = targets.iter().map(|(r, _)| *r).max().unwrap_or(0);
+    let item_count = (max_row + 1) * cols;
+
+    println!(
+        "每页 {} 行 x {} 列；目标 {} 个；generator 将遍历 {} 个格子（到第 {} 行）",
+        per_page, cols, targets.len(), item_count, max_row + 1
+    );
+    println!("开始标记（完全复用 yas 遍历骨架；扫描中按鼠标右键可中断）……");
+
+    // ---- 直接驱动 yas 原版 generator，与 artifact_scanner::send() 完全同一套 ----
+    let mut generator =
+        GenshinRepositoryScanController::get_generator(Rc::new(RefCell::new(controller)), item_count);
+
+    let mut artifact_index: usize = 0; // 当前 yield 对应的全局格子序号（0 基，行优先）
+    let mut done = 0usize;
+
+    loop {
+        match Pin::new(&mut generator).resume(()) {
+            CoroutineState::Yielded(_) => {
+                // 此刻：原版已 move_to(row,col) + click + wait_until_switched，
+                // 详情面板已刷新、鼠标停在格子落点上。
+                let gr = artifact_index / cols;
+                let gc = artifact_index % cols;
+
+                if targets.contains(&(gr, gc)) {
+                    // 记下格子落点（generator 翻页时鼠标必须在列表区）
+                    let (cell_x, cell_y) = get_mouse_pos();
+
+                    if args.panel_wait > 0 {
+                        utils::sleep(args.panel_wait);
+                    }
+                    sys.mouse_move_to(star_x, star_y)?;
+                    sys.mouse_click()?;
+                    utils::sleep(args.click_interval);
+
+                    // 还原鼠标到格子落点 —— 这就是"标记完回到原来的位置"，
+                    // 也让 generator 后续的 scroll_rows 作用在列表上。
+                    sys.mouse_move_to(cell_x, cell_y)?;
+
+                    done += 1;
+                    println!("已标记 {}/{}：全局行 {} 列 {}", done, targets.len(), gr + 1, gc + 1);
+                }
+
+                artifact_index += 1;
+            }
+            CoroutineState::Complete(result) => {
+                match result {
+                    Ok(ReturnResult::Finished) => println!("遍历完成。"),
+                    Ok(ReturnResult::Interrupted) => println!("用户中断。"),
+                    Err(e) => println!("遍历出错: {}", e),
+                }
+                break;
+            }
+        }
+    }
+
+    println!("完成，共命中并标记 {} 个（目标 {} 个）。", done, targets.len());
+    if done < targets.len() {
+        // 列出未命中的目标，方便排查
+        println!("注意：有 {} 个目标未被命中（可能列号越界或生成器提前结束）。", targets.len() - done);
+    }
     Ok(())
 }
 
