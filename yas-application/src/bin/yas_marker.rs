@@ -105,6 +105,15 @@ fn parse_pairs(text: &str) -> Vec<(usize, usize)> {
 }
 
 fn run(args: &Args) -> Result<()> {
+    // 与 0712 原版 ArtifactScannerApplication::run() 完全一致的用法：
+    // 先 GameInfoBuilder::build()（其内部 ShowWindow + SetForegroundWindow 切到原神前台），
+    // 再检查管理员权限。不额外添加任何置前逻辑。
+    let game_info = GameInfoBuilder::new()
+        .add_local_window_name("原神")
+        .add_local_window_name("Genshin Impact")
+        .add_cloud_window_name("云·原神")
+        .build()?;
+
     #[cfg(windows)]
     if !yas::utils::is_admin() {
         return Err(anyhow!("请以管理员身份运行：右键 BAT → 以管理员身份运行"));
@@ -132,13 +141,7 @@ fn run(args: &Args) -> Result<()> {
         ));
     }
 
-    // ---- 关键：GameInfoBuilder 内部会 ShowWindow + SetForegroundWindow，把原神切到前台 ----
-    let game_info = GameInfoBuilder::new()
-        .add_local_window_name("原神")
-        .add_local_window_name("Genshin Impact")
-        .add_cloud_window_name("云·原神")
-        .build()?;
-
+    // game_info 已在函数开头构建（含切前台），此处直接复用
     println!("窗口: {:?}  分辨率: {:?}", game_info.window, game_info.resolution_family);
 
     let repo = get_window_info_repository();
