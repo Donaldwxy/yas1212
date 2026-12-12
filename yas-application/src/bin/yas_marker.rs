@@ -183,8 +183,8 @@ fn run(args: &Args) -> Result<()> {
         sys.mouse_click()?;
         utils::sleep(1200);
 
-        // 以设定坐标为中心取 80x80 区域，扫描黄色像素求质心
-        let half = 40i32;
+        // 以设定坐标为中心取 140x140 区域，扫描黄色像素求质心
+        let half = 70i32;
         let region = Rect {
             left: star_x - half,
             top: star_y - half,
