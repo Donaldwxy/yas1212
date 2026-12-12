@@ -8,3 +8,6 @@ dumps/
 **tmp**
 **/.DS_Store
 data/
+
+# 编译产物不入库
+*.exe
