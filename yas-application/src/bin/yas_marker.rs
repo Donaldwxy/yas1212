@@ -16,7 +16,9 @@ use anyhow::{anyhow, Result};
 use clap::Parser;
 use std::fs;
 
+use yas::capture::{Capturer, GenericCapturer};
 use yas::game_info::GameInfoBuilder;
+use yas::positioning::{Pos, Rect};
 use yas::system_control::SystemControl;
 use yas::utils;
 use yas::window_info::{
@@ -57,6 +59,10 @@ struct Args {
     /// 每次点击五角星后的间隔毫秒数
     #[arg(long, default_value_t = 120)]
     click_interval: u32,
+
+    /// 校验模式：点开第一件圣遗物，扫描五角星黄色像素并报告位置，不执行任何标记
+    #[arg(long, default_value_t = false)]
+    check: bool,
 }
 
 fn get_window_info_repository() -> WindowInfoRepository {
@@ -120,7 +126,7 @@ fn run(args: &Args) -> Result<()> {
     let mut targets = parse_pairs(&text);
     targets.sort(); // 行优先排序，翻页只向下单向进行
     targets.dedup();
-    if targets.is_empty() {
+    if targets.is_empty() && !args.check {
         return Err(anyhow!(
             "没有有效的标记目标。请传入行列，如 \"1,1 2,3 7,5\"，或用 --file 指定文件。"
         ));
@@ -160,8 +166,73 @@ fn run(args: &Args) -> Result<()> {
         (args.star_x, args.star_y)
     };
 
-    println!("每页 {} 行 x {} 列；待标记 {} 个", per_page, cols, targets.len());
     println!("五角星屏幕坐标: ({}, {})", star_x, star_y);
+
+    // ================= 校验模式 =================
+    // 点开第一件圣遗物让详情面板/五角星出现，扫描黄色像素求质心，报告与设定坐标的偏差。
+    if args.check {
+        println!("\n===== 校验模式：不会执行任何标记 =====");
+        println!("请在原神圣遗物背包界面、列表已滚到最顶部。");
+        println!("3 秒后点开第 1 行第 1 列，让详情面板与五角星出现……");
+        utils::sleep(3000);
+
+        controller.move_to(0, 0);
+        sys.mouse_click()?;
+        utils::sleep(1200);
+
+        // 以设定坐标为中心取 80x80 区域，扫描黄色像素求质心
+        let half = 40i32;
+        let region = Rect {
+            left: star_x - half,
+            top: star_y - half,
+            width: half * 2,
+            height: half * 2,
+        };
+        let capturer = GenericCapturer::new()?;
+        let img = capturer.capture_rect(region)?;
+        let mut sx = 0f64;
+        let mut sy = 0f64;
+        let mut n = 0u32;
+        for yy in 0..region.height {
+            for xx in 0..region.width {
+                let p = img.get_pixel(xx as u32, yy as u32);
+                let (r, g, b) = (p.0[0] as i32, p.0[1] as i32, p.0[2] as i32);
+                // 黄色五角星：高红、中高绿、低蓝
+                if r > 200 && g > 140 && g < 240 && b < 110 {
+                    sx += (region.left + xx) as f64;
+                    sy += (region.top + yy) as f64;
+                    n += 1;
+                }
+            }
+        }
+
+        if n == 0 {
+            println!("【结果】在设定坐标周围 ±40px 内未找到黄色五角星。");
+            println!("可能原因：五角星未出现 / 坐标不对 / 窗口位置变了。");
+        } else {
+            let cx = sx / n as f64;
+            let cy = sy / n as f64;
+            let dx = cx - star_x as f64;
+            let dy = cy - star_y as f64;
+            println!("【结果】找到黄色像素 {} 个，质心=({:.1}, {:.1})", n, cx, cy);
+            println!("设定坐标=({}, {})，偏差=({:+.1}, {:+.1})", star_x, star_y, dx, dy);
+            if dx.abs() <= 6.0 && dy.abs() <= 6.0 {
+                println!("=> 判定：坐标命中五角星中心，可以标记。");
+            } else {
+                println!("=> 判定：有偏差，建议把五角星坐标改为 ({:.0}, {:.0})。", cx, cy);
+            }
+        }
+
+        // 鼠标停在设定坐标，供肉眼复核
+        sys.mouse_move_to(star_x, star_y)?;
+        println!("鼠标已停在设定坐标上 8 秒，请肉眼确认是否压在五角星上（不会点击）……");
+        utils::sleep(8000);
+        println!("校验结束。");
+        return Ok(());
+    }
+    // ================= 校验模式结束 =================
+
+    println!("每页 {} 行 x {} 列；待标记 {} 个", per_page, cols, targets.len());
     println!("开始标记（扫描中按鼠标右键可中断）……");
 
     // ---- 与 yas 一致：先点 (0,0) 进入圣遗物视图并采样 flag 初始色 ----
