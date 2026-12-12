@@ -6,7 +6,7 @@ cd /d "%~dp0"
 net session >nul 2>&1
 if %errorLevel% NEQ 0 (
     echo 正在请求管理员权限，请在弹出的窗口点"是"...
-    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -ArgumentList '%*' -Verb RunAs"
+    powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
     exit /b
 )
 
